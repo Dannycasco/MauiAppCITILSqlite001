@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppCITILSqlite001.ProductosPage"
+             Title="Productos"
+             BackgroundColor="#F4F6FA">
+
+    <ContentPage.Resources>
+        <Style x:Key="Etiqueta" TargetType="Label">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="#4A5568" />
+            <Setter Property="Margin" Value="4,0,0,2" />
+        </Style>
+
+        <Style x:Key="Caja" TargetType="Border">
+            <Setter Property="Stroke" Value="#CBD5E0" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+        </Style>
+
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="#1A202C" />
+            <Setter Property="PlaceholderColor" Value="#A0AEC0" />
+            <Setter Property="FontSize" Value="15" />
+        </Style>
+
+        <Style x:Key="Boton" TargetType="Button">
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="HeightRequest" Value="45" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Encabezado -->
+            <Border BackgroundColor="#2B6CB0"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20">
+                <VerticalStackLayout>
+                    <Label Text="CRUD de Productos"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center" />
+                    <Label Text="Gestión de inventario"
+                           FontSize="14"
+                           TextColor="#BEE3F8"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Formulario -->
+            <Border BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Opacity="0.1" Radius="10" Offset="0,4" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="12">
+
+                    <VerticalStackLayout>
+                        <Label Text="Id" Style="{StaticResource Etiqueta}" />
+                        <Border Style="{StaticResource Caja}">
+                            <Entry x:Name="txtId"
+                                   Placeholder="Ingrese el Id"
+                                   Keyboard="Numeric" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Label Text="Nombre" Style="{StaticResource Etiqueta}" />
+                        <Border Style="{StaticResource Caja}">
+                            <Entry x:Name="txtNombre"
+                                   Placeholder="Ingrese el Nombre" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Label Text="Descripcion" Style="{StaticResource Etiqueta}" />
+                        <Border Style="{StaticResource Caja}">
+                            <Entry x:Name="txtDescripcion"
+                                   Placeholder="Ingrese la Descripcion" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Precio" Style="{StaticResource Etiqueta}" />
+                            <Border Style="{StaticResource Caja}">
+                                <Entry x:Name="txtPrecio"
+                                       Placeholder="0.00"
+                                       Keyboard="Numeric" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Stock" Style="{StaticResource Etiqueta}" />
+                            <Border Style="{StaticResource Caja}">
+                                <Entry x:Name="txtStock"
+                                       Placeholder="0"
+                                       Keyboard="Numeric" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <VerticalStackLayout>
+                        <Label Text="Categoria" Style="{StaticResource Etiqueta}" />
+                        <Border Style="{StaticResource Caja}">
+                            <Picker x:Name="pickerCategoria"
+                                    Title="Seleccione la Categoria"
+                                    ItemDisplayBinding="{Binding Nombre}"
+                                    TextColor="#1A202C"
+                                    TitleColor="#A0AEC0" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Botones -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto"
+                  ColumnSpacing="10" RowSpacing="10">
+
+                <Button x:Name="cmdConsultar"
+                        Grid.Row="0" Grid.Column="0"
+                        Text="🔍 Consultar"
+                        Style="{StaticResource Boton}"
+                        BackgroundColor="#3182CE"
+                        Clicked="cmdConsultar_Clicked" />
+
+                <Button x:Name="cmdInsertar"
+                        Grid.Row="0" Grid.Column="1"
+                        Text="➕ Insertar"
+                        Style="{StaticResource Boton}"
+                        BackgroundColor="#38A169"
+                        Clicked="cmdInsertar_Clicked" />
+
+                <Button x:Name="cmdActualizar"
+                        Grid.Row="1" Grid.Column="0"
+                        Text="✏️ Actualizar"
+                        Style="{StaticResource Boton}"
+                        BackgroundColor="#D69E2E"
+                        Clicked="cmdActualizar_Clicked" />
+
+                <Button x:Name="cmdEliminar"
+                        Grid.Row="1" Grid.Column="1"
+                        Text="🗑️ Eliminar"
+                        Style="{StaticResource Boton}"
+                        BackgroundColor="#E53E3E"
+                        Clicked="cmdEliminar_Clicked" />
+
+                <Button x:Name="cmdVolver"
+                        Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                        Text="↩️ Volver"
+                        Style="{StaticResource Boton}"
+                        BackgroundColor="#718096"
+                        Clicked="cmdVolver_Clicked" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
